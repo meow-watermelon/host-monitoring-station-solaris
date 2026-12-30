@@ -6,7 +6,7 @@ Host Monitoring Station(HMS) for Solaris is a complete re-write of my original h
 
 HMS for Solaris is developed under my Sun Blade 100 workstation with Perl 5.6.1 + Apache 1.3.34 from Solaris 9. In order to keep external dependencies to a minimum, I installed only the `CSWpm-rrdtool` package from OpenCSW. Please be aware, the XS-based RRD Perl module is not usable due to the original Perl version on Solaris 9 is too old, which is not compatible with the XS-based RRD Perl module. The stack uses `RRDp` module instead which utilizing command line pipes to achieve the compatibility.
 
-I would like to make it clear that this stack has been ONLY tested on Solaris 9. If any user tries HMS for Solaris on other Solaris versions and working, please let me know. I would like to update the information in this document. Thanks in advance!
+I would like to make it clear that this stack has been ONLY tested on Solaris 9. If any user tries HMS for Solaris on other Solaris versions and it works, please let me know. I would like to update the information in this document. Thanks in advance!
 
 ## Components
 
@@ -106,7 +106,7 @@ The RRD database step is 1 minute. I removed some options from original `hms_boo
 $ perl hms_metrics_poller.pl 
 usage: hms_metrics_poller.pl -d|--dir <RRD database directory>
 ```
-The time period between each polling **MUST BE** 1 minute. I use set up a simple cron job to run each minute to poll the metrics. This is the cron job:
+The time period between each polling **MUST BE** 1 minute. I set up a simple cron job to run each minute to poll the metrics. This is the cron job:
 ```
 * * * * * cd /export/home/ericlee/host-monitoring-station-solaris/src && /usr/bin/perl -I. hms_metrics_poller.pl --dir /mnt/exports/homelab/hms/sunblade100/rrd
 ```
@@ -184,7 +184,7 @@ For more information about start and end keywords please read the [rrdgraph manu
 | OS | num_context_switch | count/second | number of context switches per second |
 | CPU | clock_speed | MHz | CPU current running frequency |
 | Memory | memory_total | kB | total memory |
-| Memory | memory_free | kB | available memory |
+| Memory | memory_free | kB | free memory |
 | Memory | swap_total | kB | total swap space |
 | Memory | swap_free | kB | free swap space |
 | Memory | major_page_faults | count/second | number of major page faults per second |
@@ -210,6 +210,6 @@ For more information about start and end keywords please read the [rrdgraph manu
 ## Change Log
 
 ```
-0.0.1 - 12/28/2026
+0.0.1 - 12/27/2026
 * initial commit
 ```
