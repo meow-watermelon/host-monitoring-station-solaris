@@ -13,7 +13,6 @@ if ($@) {
     die "ERROR: failed to load RRD library: $@\n";
 }
 
-use Data::Dumper;
 use HMS::Schema;
 use HMS::Utils;
 use Sun::Solaris::Kstat;
