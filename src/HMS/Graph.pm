@@ -226,6 +226,8 @@ sub plot_os_graph {
 
         RRDp::read();
     }
+
+    return;
 }
 
 sub plot_memory_graph {
@@ -281,6 +283,8 @@ sub plot_memory_graph {
 
         RRDp::read();
     }
+
+    return;
 }
 
 sub plot_cpu_graph {
@@ -344,6 +348,8 @@ sub plot_cpu_graph {
 
         RRDp::read();
     }
+
+    return;
 }
 
 sub plot_disk_graph {
@@ -408,6 +414,8 @@ sub plot_disk_graph {
 
         RRDp::read();
     }
+
+    return;
 }
 
 sub plot_network_graph {
@@ -472,6 +480,8 @@ sub plot_network_graph {
 
         RRDp::read();
     }
+
+    return;
 }
 
 1;

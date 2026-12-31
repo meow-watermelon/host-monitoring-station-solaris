@@ -212,4 +212,7 @@ For more information about start and end keywords please read the [rrdgraph manu
 ```
 0.0.1 - 12/27/2026
 * initial commit
+
+0.0.2 - 12/30/2026
+* add explicit empty return to subroutine
 ```
