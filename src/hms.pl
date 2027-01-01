@@ -44,6 +44,10 @@ if (defined($size) and exists $HMS::Graph::size->{$size}) {
     $size = $HMS::Graph::default_size;
 }
 
+# populate graphs
+RRDp::start("/opt/csw/bin/rrdtool");
+
+# validate RRD graph time range parameters
 if (!$start) {
     $start = "end-8h";
 }
@@ -52,8 +56,10 @@ if (!$end) {
     $end = "now";
 }
 
-# populate graphs
-RRDp::start("/opt/csw/bin/rrdtool");
+if (HMS::Graph::check_rrd_graph_time_range($start, $end)) {
+    $start = "end-8h";
+    $end = "now";
+}
 
 HMS::Graph::plot_os_graph($rrd_dir, $rrd_graph_dir, $size->[0], $size->[1], $start, $end);
 HMS::Graph::plot_memory_graph($rrd_dir, $rrd_graph_dir, $size->[0], $size->[1], $start, $end);
