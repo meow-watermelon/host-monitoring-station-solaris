@@ -172,6 +172,8 @@ HMS for Solaris CGI program supports 3 query parameters:
 
 For more information about start and end keywords please read the [rrdgraph manual](https://oss.oetiker.ch/rrdtool/doc/rrdgraph.en.html#OPTIONS).
 
+If start and / or end time span range from user input are not valid, HMS for Solaris will use the default values for start and end parameters.
+
 ## Metrics List
 
 | Category | Metric Name | Unit | Description |
@@ -204,7 +206,6 @@ For more information about start and end keywords please read the [rrdgraph manu
 
 ## Known Limitations
 
-* The CGI program only accepts HTTP GET requests.
 * The CGI program uses fixed PNG filenames for all requests. Concurrent requests from different users querying different time ranges may overwrite each other's graphs.
 
 ## Change Log
@@ -215,4 +216,7 @@ For more information about start and end keywords please read the [rrdgraph manu
 
 0.0.2 - 12/30/2026
 * add explicit empty return to subroutine
+
+0.0.3 - 01/01/2027
+* issue #1 - handle invalid RRD graph parameters in CGI program
 ```

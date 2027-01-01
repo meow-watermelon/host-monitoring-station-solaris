@@ -162,6 +162,30 @@ sub rotate_color_plate {
     return @final_color_plate;
 }
 
+sub check_rrd_graph_time_range {
+    my $start = $_[0];
+    my $end = $_[1];
+
+    eval {
+        RRDp::cmd(
+            "graph", "/dev/null",
+            "--start", $start,
+            "--end", $end,
+            "--only-graph"
+        );
+
+        RRDp::read();
+    };
+
+    # return 1 if error is detected on $start / $end
+    if ($@) {
+        warn "wrong RRD graph time range: start: [$start] end: [$end]\n";
+        return 1;
+    } else {
+        return 0;
+    }
+}
+
 sub plot_os_graph {
     my $rrd_dir = $_[0];
     my $rrd_graph_dir = $_[1];
